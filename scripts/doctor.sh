@@ -104,6 +104,31 @@ else
     ok "gitleaks pre-commit hook"
 fi
 
+echo "[npm registries]"
+# Every registry ~/.npmrc names, probed with a package that does not exist: a 404
+# means the registry accepted the credential, a 401 or 403 that it is missing or
+# expired. Only the scope and host are printed, never a token.
+if [ ! -f "$HOME/.npmrc" ]; then
+    skip "npm registries" "no ~/.npmrc"
+elif ! has npm; then
+    skip "npm registries" "npm not installed"
+else
+    while IFS= read -r line; do
+        scope=""
+        [[ $line == @*:registry* ]] && scope=${line%%:registry*}
+        url=$(printf '%s' "${line#*=}" | tr -d '[:space:]')
+        host=${url#*://}
+        name="${scope:-default} registry (${host%%/*})"
+        out=$(npm view "${scope:+$scope/}dotfiles-doctor-probe" --registry="$url" \
+            --fetch-retries=0 --fetch-timeout=15000 2>&1)
+        case $(printf '%s\n' "$out" | grep -o -m1 -E 'E[0-9]{3}') in
+            E404 | "") ok "$name" ;;
+            E401 | E403) fail "$name" "credential rejected; renew it (npm login, or the registry's own auth helper)" ;;
+            *) fail "$name" "$(printf '%s\n' "$out" | grep -m1 'npm error')" ;;
+        esac
+    done < <(grep -E '^[[:space:]]*(@[^:[:space:]]+:)?registry[[:space:]]*=' "$HOME/.npmrc")
+fi
+
 echo "[claude]"
 if out=$("$DOTFILES/scripts/merge-claude-settings.sh" --check 2>&1); then
     ok "Claude settings in sync with config/claude-settings.json"

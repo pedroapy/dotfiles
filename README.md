@@ -9,7 +9,7 @@ git clone git@github.com:pedroapy/dotfiles.git ~/dotfiles
 cd ~/dotfiles && git checkout macos
 ./setup.sh               # Homebrew, Brewfile, oh-my-zsh, symlinks, VS Code, git hooks
 ./scripts/macos.sh       # optional: macOS defaults
-./scripts/doctor.sh      # read-only check: symlinks, Brewfile, shell, git, Claude settings and links
+./scripts/doctor.sh      # read-only check: symlinks, Brewfile, shell, git, npm registry credentials, Claude settings and links
 ```
 
 Unattended install (CI uses this): `DOTFILES_NONINTERACTIVE=1` skips prompts and `chsh`, `DOTFILES_GIT_NAME` / `DOTFILES_GIT_EMAIL` fill `~/.gitconfig_local`, `DOTFILES_SKIP_CASKS=1` leaves out the GUI casks. The `dotfiles` GitHub Actions workflow runs shellcheck, the Claude tests, `setup.sh` and the doctor on a clean macOS runner on every push and PR to `macos`.
