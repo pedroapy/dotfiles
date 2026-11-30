@@ -59,6 +59,8 @@ Sessions:
 
 Always talk to Pedro in Spanish. Everything that goes into a repository (code, comments, docs, commit messages, pull requests) is in English.
 
+Anything written for Pedro himself to read is in Spanish wherever it lives (review sheets, reports, notes left in a scratchpad), while everything that goes into a repository stays in English.
+
 In the conversation, Pedro prefers direct, concise replies, and Claude 5 models keep length in check only when told to. Open with the answer or the decision, then give only what he needs to act on it: no preamble, no recap of his message or of what the tools already showed, nothing said twice. Match the length to the question, and use a list or table only when it is clearer than a sentence.
 
 ## Suggesting new work
