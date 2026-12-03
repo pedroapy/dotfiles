@@ -77,6 +77,8 @@ check deny  stacked 'gh pr merge -d --squash'
 check deny  stacked 'gh pr merge https://github.com/o/r/pull/7 --delete-branch'
 check deny  clean   'gh pr merge 7 --squash --match-head-commit a1f789c'
 check deny  clean   'gh pr merge 7 --squash --match-head-commit=a1f789c89a1'
+# shellcheck disable=SC2016 # the unexpanded $H is the case under test
+check deny  clean   'gh pr merge 7 --squash --match-head-commit "$H"'
 check deny  stacked "gh pr merge 7 --squash --delete-branch --match-head-commit $FULL"
 check_allowing deny stacked 'gh pr merge 7 --squash --delete-branch'
 check_allowing deny clean   'gh pr merge 7 --squash --match-head-commit a1f789c'
@@ -92,6 +94,12 @@ out=$(jq -cn --arg c 'gh pr merge 7 --squash' '{tool_input:{command:$c},cwd:"/tm
 if [[ $out == *"the user's OK"* ]]; then
   echo "ok   ask reason names the user"
 else echo "FAIL ask reason: $out"; fail=1; fi
+# shellcheck disable=SC2016 # the unexpanded $H is the case under test
+out=$(jq -cn --arg c 'gh pr merge 7 --squash --match-head-commit "$H"' '{tool_input:{command:$c},cwd:"/tmp"}' |
+  PATH="$bin:$PATH" FAKE_GH_MODE=clean python3 -I "$HOOK")
+if [[ $out == *"-q .headRefOid. Then pass it literally"* ]]; then
+  echo "ok   short-SHA reason says to pass it literally"
+else echo "FAIL short-SHA reason: $out"; fail=1; fi
 
 # Keywords, wrappers and nested shells in front of a push to main do not hide it.
 # shellcheck disable=SC2016 # the $(...) is the command under test
