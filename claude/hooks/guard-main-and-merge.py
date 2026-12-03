@@ -629,7 +629,8 @@ def check_merge(args, directory):
     if sha is not None and not FULL_SHA.match(sha):
         return (
             f"--match-head-commit needs the full 40-hex SHA, got '{sha}'. Read it with: "
-            "gh pr view <n> --json headRefOid -q .headRefOid"
+            "gh pr view <n> --json headRefOid -q .headRefOid, then pass it literally: "
+            "this hook cannot read a shell variable."
         )
     if "--delete-branch" not in args and "-d" not in args:
         return None
