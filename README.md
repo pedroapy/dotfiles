@@ -34,7 +34,7 @@ The generic Claude Code material shared by every machine:
 | Path | Holds |
 | --- | --- |
 | `claude/CLAUDE.md` | instructions for every machine (code navigation, model routing, review rounds, sessions, replies) |
-| `claude/agents/` | subagents: `implementer`, `personal-reviewer`, `worker`, `scribe`, `scout` |
+| `claude/agents/` | subagents: `implementer`, `personal-reviewer`, `personal-review-verifier`, `worker`, `scribe`, `scout` |
 | `claude/skills/` | the handoff skills `/pausa`, `/pendientes` and `/retoma` |
 | `claude/scripts/handoff.sh` | the script behind those skills; handoffs themselves stay in `~/.claude/handoffs` |
 | `claude/hooks/` | the guard hook for Bash and the desktop app's auto-merge tool, wired from `config/claude-settings.json` at `~/dotfiles/claude/hooks/` |
