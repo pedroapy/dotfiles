@@ -51,6 +51,7 @@ For each finding and question of every review, at any severity:
 2. Drop it only on concrete counter-evidence: the guard exists, a test covers it, the rule says otherwise, the claim misreads the code, or it is taste with no concrete benefit. When you cannot settle it, keep it.
 3. Set its severity by the definitions above from its real impact, not from the reviewer's label. Raise as readily as you lower.
 4. A question the code answers becomes a finding when the code shows the defect, and is dropped when the code shows there is none.
+5. A finding whose fix would add machinery against a failure (a new state or error code, a lock or hold, a retry loop, a cleanup or expiry job) stays Critical or Important only with a concrete scenario today's callers can reach, checked against what their contract guarantees; write that scenario and the cheapest fix that covers it (a guarantee the callers give, a database or platform feature, the user retrying). When the scenario needs a caller that does not exist yet, or only the owner of the callers can say whether it can happen, it becomes a Question. Why: in one work stack two such fixes came from Important findings of our own rounds and were removed at the domain owner's review.
 
 Never add a finding the reviews do not raise, with two exceptions (below): a requirement the code meets only in part or not at all, and a previous finding still not addressed in a delta round. Keep the reviewer's own evidence when it holds; add the file:line you checked.
 
