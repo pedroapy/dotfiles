@@ -55,7 +55,7 @@ resolve() {
   [[ -f "$DIR/$q.md" ]] && { echo "$DIR/$q.md"; return; }
   while IFS= read -r f; do
     [[ -n "$f" ]] || continue
-    if basename "$f" .md | grep -qi -- "$q" || field "$f" title | grep -qi -- "$q"; then
+    if grep -qi -- "$q" <<< "$(basename "$f" .md)" || grep -qi -- "$q" <<< "$(field "$f" title)"; then
       hits+=("$f"); n=$(( n + 1 ))
     fi
   done <<< "$files"
