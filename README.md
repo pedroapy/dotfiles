@@ -1,6 +1,6 @@
 # Arch Linux Dotfiles
 
-Modern Arch Linux setup with Hyprland, Ghostty, Starship, and Catppuccin Macchiato theme.
+Modern Arch Linux setup with Hyprland, Ghostty, Starship, and Rosé Pine Moon theme.
 
 ## Hardware
 
@@ -31,7 +31,7 @@ Modern Arch Linux setup with Hyprland, Ghostty, Starship, and Catppuccin Macchia
 | Idle | hypridle |
 | Wallpaper | awww |
 | Git | lazygit + delta |
-| Theme | Catppuccin Macchiato |
+| Theme | Rosé Pine Moon |
 | GPU Drivers | mesa + vulkan-radeon |
 | Firewall | ufw |
 | Snapshots | snapper + snap-pac |
