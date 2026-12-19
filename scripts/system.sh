@@ -133,7 +133,7 @@ fc-cache -f > /dev/null 2>&1
 success "Font cache rebuilt"
 
 # Add user to docker group
-if ! id -nG "$USER" | grep -qw docker; then
+if ! grep -qw docker <<<"$(id -nG "$USER")"; then
     sudo usermod -aG docker "$USER"
     success "Added to docker group (re-login required)"
 else
@@ -142,9 +142,11 @@ fi
 
 # Default browser
 if command -v xdg-settings &>/dev/null; then
-    xdg-settings set default-web-browser brave-browser.desktop 2>/dev/null && \
-        success "Default browser set to Brave" || \
+    if xdg-settings set default-web-browser brave-browser.desktop 2>/dev/null; then
+        success "Default browser set to Brave"
+    else
         warn "Could not set default browser"
+    fi
 fi
 
 # NetworkManager-wait-online: disabled (chronically fails on cable-only
