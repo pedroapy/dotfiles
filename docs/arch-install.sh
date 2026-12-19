@@ -67,9 +67,9 @@ for disk in $(lsblk -dnp -o NAME,TYPE | awk '$2=="disk"{print $1}'); do
     echo -e "${BLUE}━━━ ${disk} ($(lsblk -dn -o SIZE "${disk}") — $(lsblk -dn -o MODEL "${disk}"))${NC}"
     lsblk -np -o NAME,SIZE,FSTYPE,LABEL,PARTLABEL "${disk}" | tail -n +2 | while read -r line; do
         # Highlight Windows and EFI partitions
-        if echo "$line" | grep -qi "microsoft\|windows\|EFI system"; then
+        if grep -qi "microsoft\|windows\|EFI system" <<<"$line"; then
             echo -e "  ${RED}${line}  ← WINDOWS/EFI${NC}"
-        elif echo "$line" | grep -qi "linux\|arch\|btrfs\|ext4"; then
+        elif grep -qi "linux\|arch\|btrfs\|ext4" <<<"$line"; then
             echo -e "  ${GREEN}${line}  ← LINUX${NC}"
         else
             echo "  ${line}"

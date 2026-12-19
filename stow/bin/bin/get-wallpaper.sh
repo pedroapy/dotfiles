@@ -26,7 +26,7 @@ if [[ ! -f "$FILEPATH" ]]; then
         exit 1
     }
     # Sanity check: must be JPEG (FF D8 FF magic bytes)
-    if ! head -c 3 "$FILEPATH" | od -An -tx1 | grep -q "ff d8 ff"; then
+    if ! grep -q "ff d8 ff" <<<"$(head -c 3 "$FILEPATH" | od -An -tx1)"; then
         echo "get-wallpaper: not a JPEG, discarding" >&2
         rm -f "$FILEPATH"
         exit 1
