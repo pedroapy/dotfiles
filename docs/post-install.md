@@ -7,17 +7,19 @@ Pasos manuales a realizar después de ejecutar `./install.sh`.
 Detecta tus monitores y edita la configuración:
 
 ```bash
-hyprctl monitors
-vim ~/.config/hypr/monitors.conf
+hyprctl monitors all
+vim ~/.config/hypr/monitors.lua
 ```
 
-Formato: `monitor = name, resolution, position, scale`
+Cada monitor es una llamada `hl.monitor({ output, mode, position, scale })`. Usa `desc:<descripción>` como `output` (la descripción que imprime `hyprctl monitors all`) en lugar del puerto, para que el layout no cambie al mover un cable. Los mismos nombres se usan en `workspaces.lua`.
 
 Ejemplo dual monitor:
+```lua
+hl.monitor({ output = "desc:Microstep MSI G27CQ4", mode = "2560x1440@164.80", position = "0x0",    scale = 1.0 })
+hl.monitor({ output = "desc:AOC U27G4XM",          mode = "3840x2160@160.00", position = "2560x0", scale = 1.5 })
 ```
-monitor = DP-1, 2560x1440@165, 0x0, 1
-monitor = HDMI-A-1, 1920x1080@60, 2560x0, 1
-```
+
+`hyprlock.conf` sí usa el nombre del puerto (`DP-2`, `DP-3`) para el fondo de cada monitor, porque `wallpaper.sh` enlaza las imágenes por puerto en `~/.cache/wallpaper/`: actualízalo si conectas un monitor a otra salida.
 
 ## 2. YubiKey — Autenticación U2F para sudo
 
@@ -80,7 +82,7 @@ cliphist guarda todo lo que copies, incluyendo passwords. 1Password limpia el cl
 # Limpiar historial manualmente
 cliphist wipe
 
-# Limitar entradas almacenadas (añadir a autostart.conf si quieres)
+# Limitar entradas almacenadas (añadir a autostart.lua si quieres)
 # wl-paste --type text --watch cliphist store --max-items 50
 ```
 
@@ -92,10 +94,10 @@ Descarga el wallpaper de Bing del día:
 ~/bin/get-wallpaper.sh
 ```
 
-Para que se ejecute al iniciar sesión, añade a `~/.config/hypr/autostart.conf`:
+Para que se ejecute al iniciar sesión, añade dentro del bloque `hl.on("hyprland.start", ...)` de `~/.config/hypr/autostart.lua`:
 
-```
-exec-once = ~/bin/get-wallpaper.sh
+```lua
+hl.exec_cmd("~/bin/get-wallpaper.sh")
 ```
 
 ## 5. SSH Keys
