@@ -133,7 +133,7 @@ fc-cache -f > /dev/null 2>&1
 success "Font cache rebuilt"
 
 # Add user to docker group
-if ! id -nG "$USER" | grep -qw docker; then
+if ! grep -qw docker <<<"$(id -nG "$USER")"; then
     sudo usermod -aG docker "$USER"
     success "Added to docker group (re-login required)"
 else

@@ -62,7 +62,8 @@ done
 info "Configuring firewall..."
 if command -v ufw &>/dev/null; then
     # Use status verbose first line; robust against UFW output format changes
-    if ! sudo ufw status verbose 2>/dev/null | head -1 | grep -qw active; then
+    ufw_status=$(sudo ufw status verbose 2>/dev/null || true)
+    if ! grep -qw active <<<"${ufw_status%%$'\n'*}"; then
         sudo ufw default deny incoming
         sudo ufw default allow outgoing
         sudo ufw --force enable
