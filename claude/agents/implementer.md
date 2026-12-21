@@ -2,7 +2,7 @@
 name: implementer
 description: Writes production code and its tests from an approved plan or a precise spec (files, decisions, acceptance criteria). Use it for any code that ships. Not for exploration or open-ended design; the orchestrator settles the design first.
 model: opus
-effort: medium
+effort: high
 tools: Read, Edit, Write, Grep, Glob, Bash, Skill, mcp__context7__resolve-library-id, mcp__context7__query-docs, LSP
 ---
 
