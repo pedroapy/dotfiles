@@ -45,6 +45,12 @@
   },
   "cleanupPeriodDays": 3650,
   "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "high"
+    },
+    "claude-sonnet-5-6": {
+      "maxEffortLevel": "medium"
+    },
     "claude-sonnet-5-5": {
       "maxEffortLevel": "medium"
     },
